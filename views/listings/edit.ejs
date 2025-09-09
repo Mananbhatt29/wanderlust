@@ -1,0 +1,92 @@
+<% layout("/layouts/boilerplate") %>
+<body>
+    <div class="row mt-3">
+        <div class="col-8 offset-2">
+     <h2>Edit This Listing</h2>
+    <form method="post" action="/listings/<%= listing._id %>?_method=PUT" novalidate class="needs-validation">
+        <div class="mb-2">
+            <label for="title" class="form-label">Title</label>
+            <input 
+                name="listing[title]" 
+                value="<%= listing.title %>" 
+                type="text" 
+                class="form-control"
+                required/>
+                 <div class="invalid-feedback">
+                    Please enter valid Title.
+                </div>
+        </div>
+       
+        <div class="mb-2">
+            <label for="description" class="form-label">Description</label>
+            <textarea 
+                name="listing[description]"
+                type="text" 
+                required
+                class="form-control"><%= listing.description %> 
+            </textarea>
+             <div class="invalid-feedback">
+                    Please enter valid Description.
+            </div>
+        </div>
+
+        
+        <div class="mb-2">
+            <label for="image" class="form-label">Image</label>
+            <input 
+                name="listing[image]" 
+                value="<%= listing.image %>" 
+                type="text"
+                required 
+                class="form-control"/>
+                 <div class="invalid-feedback">
+                    Please enter valid Image URL.
+                </div>
+        </div>
+        
+        <div class="row">
+            <div class="mb-2 col-md-4">
+            <label for="price" class="form-label">Price</label>
+            <input 
+                name="listing[price]" 
+                value="<%= listing.price %>" 
+                type="number" 
+                required
+                class="form-control"/>
+                 <div class="invalid-feedback">
+                    Please enter valid Price.
+                </div>
+        </div>
+        <div class="mb-2 col-md-8">
+            <label for="country" class="form-label">Country</label>
+            <input 
+                name="listing[country]" 
+                value="<%= listing.country %>" 
+                type="text" 
+                required
+                class="form-control"/>
+                 <div class="invalid-feedback">
+                    Please enter valid Country Name.
+                </div>
+        </div>    
+        </div>
+        
+        <div class="mb-2">
+            <label for="location" class="form-label">Location</label>
+            <input 
+                name="listing[location]" 
+                value="<%= listing.location %>" 
+                type="text"
+                required 
+                class="form-control"/>
+                 <div class="invalid-feedback">
+                    Please enter valid Location.
+                </div>
+        </div>    
+        
+        <br/><br/>
+        <button class="btn btn-dark edit-btn ">Edit</button>
+    </form>
+    </div>
+</div>
+</body>
